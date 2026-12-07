@@ -1,1 +1,12 @@
-{}
+{
+  "GO-2026-6278": {
+    "module": "github.com/gorilla/websocket",
+    "version": "v1.5.3",
+    "advisory_modified": "2026-11-23T20:03:32Z",
+    "review_status": "REVIEWED",
+    "fixed_version": "v1.5.4-0.20240701034025-d67f41855da4",
+    "expires": "2027-03-07",
+    "reason": "The fix exists only as an untagged upstream commit, 14 commits past v1.5.3, the latest release. Only a WebSocket client generates mask keys; manifestd reaches it through CometBFT's WSClient (for example `query wait-tx`), and the node's RPC WebSocket server does not mask. Bump when a release contains the fix; re-review in ENG-2265 before expiry.",
+    "evidence": "https://github.com/gorilla/websocket/commit/d67f41855da42d7bccd9ef050c49f7e54e783b95"
+  }
+}
