@@ -95,12 +95,34 @@ This scan covers Go dependencies, not native C/Rust libraries or container packa
 | `expires` | First rejected UTC date, in `YYYY-MM-DD` format. |
 | `reason` | Why this exact finding is excepted, including follow-up tracking. |
 | `evidence` | Source supporting the exception. |
+| `review_status` | Optional. Advisory review status that was reviewed; `UNREVIEWED` when absent. |
+| `fixed_version` | Optional. Exact fixed version the advisory reports and the exception declines; none when absent. |
 
-An exception also requires the advisory to remain `UNREVIEWED` and to report no
-fixed version. Any version/revision change, new reachable finding, or expiry
-fails the gate. Re-review evidence before changing an exception; extending a date
-alone does not establish safety. Run `python3 scripts/test-vulnerability-report.py`
-after editing the policy or its parser. No exceptions are currently active.
+By default an exception requires the advisory to remain `UNREVIEWED` and to report
+no fixed version. To except a reviewed advisory, or one with a fix that cannot be
+taken, name `review_status` and `fixed_version`; the report must match both
+exactly. Any version/revision change, new reachable finding, change of review
+status or fixed version, or expiry fails the gate. Re-review evidence before
+changing an exception; extending a date alone does not establish safety. Run
+`python3 scripts/test-vulnerability-report.py` after editing the policy or its
+parser.
+
+One exception is active:
+
+- [GO-2026-6278](https://pkg.go.dev/vuln/GO-2026-6278), `github.com/gorilla/websocket`
+  v1.5.3, until 2027-03-07. The weak mask-key generator is fixed only in an untagged
+  upstream commit; v1.5.3 is the latest release. Only a WebSocket client generates
+  mask keys, and `manifestd` reaches it through CometBFT's `WSClient` (for example
+  `query wait-tx`). Re-review is tracked in ENG-2265.
+
+The scan does not cover the `interchaintest` module, which is test-only and is not
+part of `manifestd`. Dependabot alerts 187 and 188 (GHSA-6m9p-4h64-m6vh, Docker
+Engine Swarm overlay encryption) for its `github.com/docker/docker` and
+`github.com/moby/moby` v27.5.1 are accepted: the tests use only the Docker client
+API and container types, on bridge networks. The advisory lists no patched version
+for the affected 26.0.0-rc1 to 28.5.2 range that contains v27.5.1; its only fixes
+are a pseudo-version on the older 25.0 line and `github.com/moby/moby/v2`.
+
 The former MessagePack exception for [GO-2026-4740](https://pkg.go.dev/vuln/GO-2026-4740)
 was removed after that advisory was withdrawn as a duplicate of
 [GO-2026-4513](https://pkg.go.dev/vuln/GO-2026-4513), which is fixed in the selected
