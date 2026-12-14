@@ -2,7 +2,7 @@ module github.com/manifest-network/manifest-ledger/interchaintest
 
 go 1.26.0
 
-toolchain go1.26.11
+toolchain go1.26.12
 
 replace (
 	cosmossdk.io/core => cosmossdk.io/core v0.11.3 // proper SDK v50 version
@@ -306,7 +306,7 @@ require (
 	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/exp v0.0.0-20240719175910-8a7402abbf56 // indirect
 	golang.org/x/mod v0.42.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/oauth2 v0.36.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
