@@ -78,7 +78,7 @@ explicitly to the Dockerfile.
 
 ### Vulnerability policy
 
-`GOTOOLCHAIN=go1.26.11 make govulncheck` installs scanner v1.7.0 under `build/` and
+`GOTOOLCHAIN=go1.26.12 make govulncheck` installs scanner v1.7.0 under `build/` and
 runs the same script as CI. It scans `./cmd/manifestd` with release tags
 `netgo,ledger`, including hardware-wallet dependencies. Keep the tags aligned with
 `.goreleaser.yaml`. The raw JSON report is retained at
@@ -106,14 +106,6 @@ status or fixed version, or expiry fails the gate. Re-review evidence before
 changing an exception; extending a date alone does not establish safety. Run
 `python3 scripts/test-vulnerability-report.py` after editing the policy or its
 parser.
-
-One exception is active:
-
-- [GO-2026-6278](https://pkg.go.dev/vuln/GO-2026-6278), `github.com/gorilla/websocket`
-  v1.5.3, until 2027-03-07. The weak mask-key generator is fixed only in an untagged
-  upstream commit; v1.5.3 is the latest release. Only a WebSocket client generates
-  mask keys, and `manifestd` reaches it through CometBFT's `WSClient` (for example
-  `query wait-tx`). Re-review is tracked in ENG-2265.
 
 The scan does not cover the `interchaintest` module, which is test-only and is not
 part of `manifestd`. Dependabot alerts 187 and 188 (GHSA-6m9p-4h64-m6vh, Docker
