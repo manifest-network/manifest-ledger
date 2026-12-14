@@ -20,11 +20,13 @@ This repo uses a single generic upgrade handler — [`app/upgrades/next/upgrades
 Upgrades = append(Upgrades, next.NewUpgrade(app.Version()))
 ```
 
-The handler runs the registered module migrations. Its name is the binary's version string. The Makefile currently defaults `VERSION` to `v2.5.0`; it uses `git describe` only when `VERSION` is explicitly empty. Build each release with `make build VERSION=<upgrade-name>` and verify `manifestd version`; checking out a tag alone does not override the Makefile default. Confirm `plan.name` equals the published upgrade handler name byte-for-byte.
+The handler runs the registered module migrations. Its name is the binary's version string. The Makefile currently defaults `VERSION` to `v2.5.1`. It uses `git describe` only when `VERSION` is explicitly empty. Build each release with `make build VERSION=<upgrade-name>` and verify `manifestd version`; checking out a tag alone does not override the Makefile default. Confirm `plan.name` equals the published upgrade handler name byte-for-byte.
 
 > If a future release needs a non-trivial migration (state surgery, store renames, etc.), the team will replace the noop body in `app/upgrades/next/upgrades.go` for that release. Read the release notes carefully — a non-noop release may set `StoreUpgrades` and require operators to recompute disk-resident state.
 
 > `v2.5.0` is the first release whose registered module migrations are not a no-op: `x/billing` goes from consensus version 2 to 3 and its migration moves funds (it pays what every lease accrued up to the upgrade block and replaces per-lease settlement with settlement streams). The handler itself is unchanged and no `StoreUpgrades` are needed. See [`x/billing/docs/MIGRATION.md`](../../x/billing/docs/MIGRATION.md) for what the migration does and how it fails.
+
+For a direct upgrade from `v2.4.0` to `v2.5.1`, use the plan name `v2.5.1`. The upgrade includes the billing migration described above and the CometBFT block time change. Validators must switch together at the scheduled height.
 
 ## cosmovisor (recommended)
 
